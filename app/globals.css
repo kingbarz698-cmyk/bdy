@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-navy: #102A43;
+    --color-blue: #2F5D8C;
+    --color-blue-soft: #DCEAF5;
+    --color-cream: #F7F3EC;
+    --color-paper: #FCFAF6;
+    --color-white: #FFFFFF;
+    --color-ink: #17212B;
+    --color-muted: #69737D;
+    --color-gold: #B99A62;
+    --color-rule: rgba(16, 42, 67, 0.14);
+  }
+
+  body {
+    @apply bg-cream text-ink font-manrope;
+  }
+}
+
+@layer utilities {
+  .font-instrument {
+    font-family: var(--font-instrument), serif;
+  }
+  .font-manrope {
+    font-family: var(--font-manrope), sans-serif;
+  }
+  .font-dm {
+    font-family: var(--font-dm), monospace;
+  }
+
+  .type-display {
+    @apply font-instrument;
+    font-size: clamp(3.25rem, 5vw + 1rem, 6.5rem);
+    line-height: 1.1;
+  }
+  .type-heading {
+    @apply font-instrument;
+    font-size: clamp(2.625rem, 4vw + 1rem, 5rem);
+    line-height: 1.1;
+  }
+  .type-statement {
+    @apply font-instrument;
+    font-size: clamp(2rem, 3vw + 1rem, 4rem);
+    line-height: 1.2;
+  }
+  .type-body {
+    @apply font-manrope;
+    font-size: clamp(1rem, 1vw + 0.5rem, 1.25rem);
+    line-height: 1.5;
+  }
+  .type-body-sm {
+    @apply font-manrope;
+    font-size: clamp(0.875rem, 1vw + 0.2rem, 1rem);
+    line-height: 1.5;
+  }
+  .type-meta {
+    @apply font-dm;
+    font-size: clamp(0.6875rem, 1vw + 0.1rem, 0.8125rem);
+    line-height: 1.4;
+  }
+  .type-label {
+    @apply font-dm uppercase tracking-[0.1em];
+    font-size: clamp(0.6875rem, 1vw + 0.1rem, 0.75rem);
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  @keyframes scroll-down {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(200%); }
+  }
+  .animate-scroll-down {
+    animation: scroll-down 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(-8px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(8px) rotate(3deg);
+    }
+  }
+  .animate-float {
+    animation: float 4s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  }
+}
