@@ -1,4 +1,4 @@
-import { getSettings, getMemories, getThings } from '@/lib/content';
+import { getSettings, getMemories, getThings, getGallery, getMoodboard } from '@/lib/content';
 import { OpeningSection } from '@/components/sections/OpeningSection';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { IntroductionSection } from '@/components/sections/IntroductionSection';
@@ -8,29 +8,44 @@ import { ThingsThatFeelLikeBebeSection } from '@/components/sections/ThingsThatF
 import { TwentyThingsSection } from '@/components/sections/TwentyThingsSection';
 import { VideoSection } from '@/components/sections/VideoSection';
 import { LittleThingsSection } from '@/components/sections/LittleThingsSection';
-import { LetterSection } from '@/components/sections/LetterSection';
 import { FinalSurpriseSection } from '@/components/sections/FinalSurpriseSection';
 
+// Always fetch fresh content from Firestore on every request — without
+// this, Next.js prerenders the page once at build time and admin panel
+// edits won't show up on the live site until the next deploy.
+export const dynamic = 'force-dynamic';
+
 export default async function Home() {
-  const settings = await getSettings();
-  const memories = await getMemories();
-  const things = await getThings();
-  
+  const [settings, memories, things, gallery, moodboard] = await Promise.all([
+    getSettings(),
+    getMemories(),
+    getThings(),
+    getGallery(),
+    getMoodboard(),
+  ]);
+
   return (
     <main className="bg-cream selection:bg-blue-soft selection:text-navy">
-      <OpeningSection />
+      <OpeningSection settings={settings} memories={memories} />
       
       <div className="relative z-10 bg-cream">
         <HeroSection settings={settings} />
-        <IntroductionSection />
-        <EightMonthsSection memories={memories} />
-        <MemoryHorizontalScrollSection />
-        <ThingsThatFeelLikeBebeSection />
-        <TwentyThingsSection things={things} />
-        <VideoSection />
-        <LittleThingsSection />
-        <LetterSection letterText={settings.letter} />
-        <FinalSurpriseSection />
+        <IntroductionSection settings={settings} />
+        <EightMonthsSection memories={memories} settings={settings} />
+        <MemoryHorizontalScrollSection gallery={gallery} settings={settings} />
+        <ThingsThatFeelLikeBebeSection moodboard={moodboard} settings={settings} />
+        <TwentyThingsSection things={things} settings={settings} />
+        <VideoSection settings={settings} />
+        <LittleThingsSection settings={settings} />
+        <FinalSurpriseSection
+          letterText={settings.letter}
+          letterClosing={settings.letterClosing}
+          finalPhotoUrl={settings.finalPhotoUrl}
+          title={settings.finalSurpriseTitle}
+          recipientName={settings.recipientName}
+          age={settings.age}
+          finalMessage={settings.finalMessage}
+        />
       </div>
     </main>
   );

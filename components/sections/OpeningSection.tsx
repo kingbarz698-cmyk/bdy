@@ -1,7 +1,15 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { FloatingAccents } from '@/components/decoration/FloatingAccents';
+import { Settings, Memory } from '@/lib/content';
 
-export function OpeningSection() {
+export function OpeningSection({
+  settings,
+  memories,
+}: {
+  settings: Settings;
+  memories: Memory[];
+}) {
   const [stage, setStage] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
 
@@ -43,6 +51,7 @@ export function OpeningSection() {
     >
       {/* Confetti Overlay */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <FloatingAccents tone="onDark" layout={1} />
         {/* Cobalt Blue (#2563EB) */}
         <div className="absolute top-[20%] left-[15%] w-3 h-3 bg-[#2563EB] rounded-full opacity-90 animate-bounce" style={{ animationDelay: '0.2s' }}></div>
         <div className="absolute top-[75%] right-[25%] w-4 h-2 bg-[#2563EB] rounded-sm rotate-45 opacity-90"></div>
@@ -70,21 +79,23 @@ export function OpeningSection() {
 
       {/* Header */}
       <div className="absolute top-0 w-full px-6 pt-12 pb-4 flex justify-between items-end max-w-page mx-auto" style={{ borderBottom: '1px solid #0F172A' }}>
-        <span className="font-dm text-[11px] md:text-xs tracking-widest text-[#0F172A]">01/01/2026</span>
-        <span className="font-dm font-bold text-base md:text-lg text-[#0F172A]">Bebe.</span>
+        <span className="font-dm text-[11px] md:text-xs tracking-widest text-[#0F172A]">{settings.heroMeta}</span>
+        <span className="font-dm font-bold text-base md:text-lg text-[#0F172A]">{settings.recipientName}.</span>
       </div>
       
       {/* Centered Stack */}
       <div className="flex flex-col items-center justify-center gap-2 md:gap-4 mt-8 w-full px-6 relative z-10">
         
-        {/* Row 1: 01.01 */}
+        {/* Row 1: date */}
         <div className={`transition-all duration-700 transform ${stage >= 0 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-          <span className="font-instrument text-[3.5rem] md:text-[5rem] text-[#FFF066] leading-none">01.01</span>
+          <span className="font-instrument text-[3.5rem] md:text-[5rem] text-[#FFF066] leading-none">{settings.heroMeta}</span>
         </div>
         
-        {/* Row 2: 08 MONTHS */}
+        {/* Row 2: X MONTHS */}
         <div className={`transition-all duration-700 transform ${stage >= 1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-          <span className="font-instrument text-[2.75rem] md:text-[4rem] text-[#0F172A] uppercase tracking-tight leading-none font-bold">08 MONTHS</span>
+          <span className="font-instrument text-[2.75rem] md:text-[4rem] text-[#0F172A] uppercase tracking-tight leading-none font-bold">
+            {memories.length < 10 ? `0${memories.length}` : memories.length} MONTHS
+          </span>
         </div>
         
         {/* Row 3: Arrow */}
@@ -92,9 +103,11 @@ export function OpeningSection() {
           <span className="font-instrument text-3xl md:text-4xl text-[#0F172A] leading-none font-bold">→</span>
         </div>
         
-        {/* Row 4: FOR BEBE. */}
+        {/* Row 4: FOR [name]. */}
         <div className={`transition-all duration-700 transform ${stage >= 3 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-          <span className="font-instrument text-[2.75rem] md:text-[4rem] text-[#0F172A] uppercase tracking-tight leading-none font-bold">FOR BEBE.</span>
+          <span className="font-instrument text-[2.75rem] md:text-[4rem] text-[#0F172A] uppercase tracking-tight leading-none font-bold">
+            FOR {settings.recipientName}.
+          </span>
         </div>
         
       </div>

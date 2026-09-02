@@ -1,9 +1,10 @@
 'use client';
 import { useRef, useEffect } from 'react';
 import { TextReveal } from '@/components/interaction/TextReveal';
-import { Thing } from '@/lib/content';
+import { Thing, Settings } from '@/lib/content';
+import { FloatingAccents } from '@/components/decoration/FloatingAccents';
 
-export function TwentyThingsSection({ things }: { things: Thing[] }) {
+export function TwentyThingsSection({ things, settings }: { things: Thing[]; settings: Settings }) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
@@ -59,10 +60,12 @@ export function TwentyThingsSection({ things }: { things: Thing[] }) {
         background: 'radial-gradient(circle at center, #FF7A45 0%, #FF5722 100%)',
       }}
     >
+      <FloatingAccents tone="onDark" layout={3} />
+
       <TextReveal>
         <div className="mb-16">
-          <h2 className="font-instrument text-5xl md:text-6xl lg:text-7xl text-[#0F172A] text-center leading-[1.05] uppercase tracking-tight max-w-xl mx-auto drop-shadow-sm">
-            20 THINGS<br />ABOUT BEBE
+          <h2 className="font-instrument text-5xl md:text-6xl lg:text-7xl text-[#0F172A] text-center leading-[1.05] uppercase tracking-tight max-w-xl mx-auto drop-shadow-sm whitespace-pre-line">
+            {settings.twentyThingsTitle}
           </h2>
         </div>
       </TextReveal>
@@ -115,34 +118,26 @@ export function TwentyThingsSection({ things }: { things: Thing[] }) {
                     </h3>
                   </div>
 
-                  {/* Card Content based on pattern */}
-                  {isOdd ? (
-                    // Pattern 1: Icon Badge
-                    <>
-                      <div className="w-[80px] h-[80px] bg-[#3B82F6] rounded-[12px] border-[2px] border-[#0F172A] flex items-center justify-center">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFEE0" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                        </svg>
+                  {/* Photo + Caption (same layout for every card) */}
+                  <div className="w-full aspect-square bg-[#0F172A]/10 rounded-[10px] border-[2px] border-[#0F172A] overflow-hidden">
+                    {thing.photoUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={thing.photoUrl}
+                        alt={thing.keyword}
+                        className="w-full h-full object-cover saturate-110"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center">
+                        <span className="font-manrope text-[10px] text-[#0F172A]/50 text-center px-2">
+                          [FOTO]
+                        </span>
                       </div>
-                      <p className="font-manrope text-[12px] text-[#0F172A] leading-[1.5] opacity-90">
-                        {thing.observation}
-                      </p>
-                    </>
-                  ) : (
-                    // Pattern 2: Photo Thumbnail + Bottom Pill
-                    <>
-                      <div className="w-full aspect-square bg-[#0F172A]/10 rounded-[10px] border-[2px] border-[#0F172A] overflow-hidden">
-                        <img 
-                          src={`https://images.unsplash.com/photo-1514315384763-ba401779410f?q=80&w=400&auto=format&fit=crop&seed=${idx}`}
-                          alt={thing.keyword}
-                          className="w-full h-full object-cover saturate-110"
-                        />
-                      </div>
-                      <div className="mt-2 flex justify-start">
-                         <div className="bg-[#0D9488] border-[2px] border-[#0F172A] rounded-full px-4 py-1.5 w-full h-8"></div>
-                      </div>
-                    </>
-                  )}
+                    )}
+                  </div>
+                  <p className="font-manrope text-[12px] text-[#0F172A] leading-[1.5] opacity-90">
+                    {thing.observation}
+                  </p>
                   
                 </div>
               </div>

@@ -1,8 +1,18 @@
 'use client';
 import { TextReveal } from '@/components/interaction/TextReveal';
 import { useEffect, useRef, useState } from 'react';
+import { FloatingAccents } from '@/components/decoration/FloatingAccents';
+import { GalleryItem, Settings } from '@/lib/content';
 
-export function MemoryHorizontalScrollSection() {
+const LABEL_COLORS = ['#FF6B4A', '#3B82F6', '#FF0055', '#7B2CBF', '#0D9488', '#F59E0B'];
+
+export function MemoryHorizontalScrollSection({
+  gallery,
+  settings,
+}: {
+  gallery: GalleryItem[];
+  settings: Settings;
+}) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -22,24 +32,24 @@ export function MemoryHorizontalScrollSection() {
     return () => container.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const cards = [
-    { num: '03', label: 'Moment', labelColor: '#FF6B4A', img: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=600&auto=format&fit=crop' },
-    { num: '04', label: 'Escape', labelColor: '#3B82F6', img: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=600&auto=format&fit=crop' },
-    { num: '05', label: 'Together', labelColor: '#FF0055', img: 'https://images.unsplash.com/photo-1543807535-eceef0bc6599?q=80&w=600&auto=format&fit=crop' },
-  ];
+  const cards = gallery.map((item, i) => ({
+    ...item,
+    num: item.order < 10 ? `0${item.order}` : String(item.order),
+    labelColor: LABEL_COLORS[i % LABEL_COLORS.length],
+  }));
 
   return (
     <section 
       className="relative py-24 mx-auto overflow-hidden flex flex-col min-h-screen"
       style={{ background: 'radial-gradient(circle at center, #A3E635 0%, #86EFAC 100%)' }}
     >
+      <FloatingAccents tone="onDark" layout={2} />
       {/* Sticky Header */}
       <div className="sticky top-4 z-20 px-6 md:px-12 lg:px-24 mb-12">
         <TextReveal>
           <div className="flex flex-col gap-1 relative">
-            <span className="font-dm text-[#FF7A00] text-lg md:text-xl block mb-2 tracking-wider">06</span>
-            <h2 className="font-instrument text-5xl md:text-6xl lg:text-7xl text-[#0D1B2A] uppercase tracking-tight leading-[0.95] max-w-sm">
-              MEMORY HORIZONTAL<br />SCROLL
+            <h2 className="font-instrument text-5xl md:text-6xl lg:text-7xl text-[#0D1B2A] uppercase tracking-tight leading-[0.95] max-w-sm whitespace-pre-line">
+              {settings.galleryTitle}
             </h2>
             
             {/* Vector Sticker Badge (Memories) */}
@@ -62,7 +72,7 @@ export function MemoryHorizontalScrollSection() {
           const isActive = activeIndex === idx;
           return (
             <div 
-              key={card.num}
+              key={idx}
               className={`snap-center shrink-0 w-[70vw] md:w-[400px] transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${isActive ? 'scale-100 opacity-100' : 'scale-90 opacity-60'}`}
             >
               <div className="w-full aspect-[4/5] bg-white rounded-[16px] shadow-xl overflow-hidden relative">
@@ -72,11 +82,20 @@ export function MemoryHorizontalScrollSection() {
                 </span>
                 
                 {/* Image */}
-                <img 
-                  src={card.img} 
-                  alt={`Memory ${card.num}`} 
-                  className="w-full h-full object-cover saturate-110"
-                />
+                {card.photoUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img 
+                    src={card.photoUrl} 
+                    alt={card.caption || `Memory ${card.num}`} 
+                    className="w-full h-full object-cover saturate-110"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-[#0D1B2A]/5">
+                    <span className="font-manrope text-[11px] text-[#0D1B2A]/50 text-center px-6">
+                      [FOTO — belum diunggah]
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
           );
@@ -86,7 +105,7 @@ export function MemoryHorizontalScrollSection() {
       {/* Bottom Indicator Track Bar */}
       <div className="relative z-20 px-6 md:px-12 lg:px-24 mt-auto pb-8">
          <div className="flex items-center justify-between gap-4 max-w-md mx-auto">
-            <span className="font-dm text-sm md:text-base font-bold text-[#0D1B2A]">0{cards.length + 2}</span>
+            <span className="font-dm text-sm md:text-base font-bold text-[#0D1B2A]">01</span>
             
             {/* Track Line & Pills */}
             <div className="flex-1 flex items-center relative h-10">
@@ -97,17 +116,17 @@ export function MemoryHorizontalScrollSection() {
                <div className="absolute inset-0 flex items-center justify-center gap-2 overflow-hidden pointer-events-none">
                   {cards.map((card, idx) => (
                     <div 
-                      key={card.label}
+                      key={idx}
                       className={`px-4 py-1.5 rounded-full text-white font-manrope font-bold text-xs uppercase tracking-wider transition-all duration-500 transform ${activeIndex === idx ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-75 translate-y-4 absolute'}`}
                       style={{ backgroundColor: card.labelColor }}
                     >
-                      {card.label}
+                      {card.caption || `Memory ${card.num}`}
                     </div>
                   ))}
                </div>
             </div>
 
-            <span className="font-dm text-sm md:text-base font-bold text-[#0D1B2A]">03</span>
+            <span className="font-dm text-sm md:text-base font-bold text-[#0D1B2A]">{cards.length < 10 ? `0${cards.length}` : cards.length}</span>
          </div>
       </div>
     </section>

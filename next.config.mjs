@@ -1,15 +1,16 @@
 const nextConfig = {
-  output: "standalone",
+  compress: true,
 
   allowedDevOrigins: [
     "192.168.1.6",
   ],
 
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "**",
+        hostname: "res.cloudinary.com",
       },
     ],
   },

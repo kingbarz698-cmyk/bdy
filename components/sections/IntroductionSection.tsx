@@ -1,6 +1,8 @@
 import { TextReveal } from '@/components/interaction/TextReveal';
+import { FloatingAccents } from '@/components/decoration/FloatingAccents';
+import { Settings } from '@/lib/content';
 
-export function IntroductionSection() {
+export function IntroductionSection({ settings }: { settings: Settings }) {
   return (
     <section 
       className="relative px-6 md:px-12 lg:px-24 py-32 flex flex-col mx-auto overflow-hidden"
@@ -8,6 +10,8 @@ export function IntroductionSection() {
         background: 'radial-gradient(circle at center, #FF5E3A 0%, #E63917 100%)',
       }}
     >
+      <FloatingAccents tone="onDark" layout={2} />
+
       {/* Hand-Drawn Vector Accessories Overlay */}
       <div className="absolute inset-0 pointer-events-none z-0">
         {/* Top-Right Negative Space */}
@@ -39,25 +43,15 @@ export function IntroductionSection() {
       <div className="relative z-10 max-w-2xl">
         <TextReveal>
           <div className="mb-10 text-left">
-            {/* Kept the bullet style but matched user's metadata request for '04' */}
-            <span className="font-dm text-[#FFE600] text-lg md:text-xl block mb-2 tracking-wider">04</span>
-            <h2 className="font-instrument text-4xl md:text-5xl lg:text-[3.5rem] text-[#0D1B2A] uppercase tracking-tight leading-none">
-              INTRODUCTION
+            <h2 className="font-instrument text-4xl md:text-5xl lg:text-[3.5rem] text-[#0D1B2A] uppercase tracking-tight leading-none whitespace-pre-line">
+              {settings.introTitle}
             </h2>
           </div>
         </TextReveal>
         
         <TextReveal delay={200}>
-          <div className="font-manrope text-[14px] md:text-[15px] text-[#0D1B2A] leading-[1.6] max-w-lg">
-            <p className="mb-4">
-              Someone made this for me. A dedicated space curated thoughtfully to capture the essence of our journey. 
-              This isn&apos;t just a collection of photos; it&apos;s a digital archive of moments, feelings, and the little things 
-              that often go unnoticed.
-            </p>
-            <p>
-              As you scroll through, take your time. Each piece was placed with intention, meant to reflect the warmth, 
-              the laughter, and the quiet comfort of being together.
-            </p>
+          <div className="font-manrope text-[14px] md:text-[15px] text-[#0D1B2A] leading-[1.6] max-w-lg whitespace-pre-line">
+            {settings.intro}
           </div>
         </TextReveal>
       </div>

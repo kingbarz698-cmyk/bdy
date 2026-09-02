@@ -1,7 +1,14 @@
 'use client';
-import { Memory } from '@/lib/content';
+import { Memory, Settings } from '@/lib/content';
+import { FloatingAccents } from '@/components/decoration/FloatingAccents';
 
-export function EightMonthsSection({ memories }: { memories: Memory[] }) {
+export function EightMonthsSection({
+  memories,
+  settings,
+}: {
+  memories: Memory[];
+  settings: Settings;
+}) {
   return (
     <section 
       className="relative pb-[40vh]"
@@ -9,10 +16,12 @@ export function EightMonthsSection({ memories }: { memories: Memory[] }) {
         background: 'radial-gradient(circle at top, #00D4FF 0%, #0099C6 100%)',
       }}
     >
+      <FloatingAccents tone="onDark" layout={1} />
+
       {/* Top Bar Editorial */}
       <div className="absolute top-0 w-full px-6 md:px-12 pt-12 pb-4 flex justify-between items-end border-b border-[#0A192F]/20 max-w-page mx-auto z-10">
-        <span className="font-dm text-[11px] md:text-xs tracking-widest text-[#0A192F]">01/01/2026</span>
-        <span className="font-dm font-bold text-base md:text-lg text-[#0A192F]">Bebe.</span>
+        <span className="font-dm text-[11px] md:text-xs tracking-widest text-[#0A192F]">{settings.heroMeta}</span>
+        <span className="font-dm font-bold text-base md:text-lg text-[#0A192F]">{settings.recipientName}.</span>
       </div>
 
       {/* Sticky Header */}
@@ -51,8 +60,8 @@ export function EightMonthsSection({ memories }: { memories: Memory[] }) {
            <path d="M0,0 L10,10 M10,0 L0,10" stroke="#FF6B00" strokeWidth="3" className="absolute top-[40%] right-[10%] w-6 h-6 opacity-90 animate-float" style={{ animationDelay: '1.8s' }} />
         </div>
 
-        <h2 className="font-instrument text-5xl md:text-6xl lg:text-[4.5rem] text-[#0A192F] text-center uppercase tracking-tight relative z-10 drop-shadow-sm mt-[-10vh]">
-          OUR 8 MONTHS
+        <h2 className="font-instrument text-5xl md:text-6xl lg:text-[4.5rem] text-[#0A192F] text-center uppercase tracking-tight relative z-10 drop-shadow-sm mt-[-10vh] whitespace-pre-line">
+          {settings.eightMonthsTitle}
         </h2>
       </div>
       
@@ -65,10 +74,6 @@ export function EightMonthsSection({ memories }: { memories: Memory[] }) {
             style={{ 
               top: `calc(120px + ${index * 20}px)`,
               marginTop: index > 0 ? '50vh' : '0vh',
-              // Subtle scale-down effect for stacked cards is mostly handled 
-              // inherently by perspective if needed, but here we just stack them cleanly.
-              // To actively scale them as they reach top, it typically requires JS scroll listeners.
-              // We'll rely on CSS sticky for the clean overlapping stack requested.
             }}
           >
             {/* Connector Line */}
@@ -86,12 +91,18 @@ export function EightMonthsSection({ memories }: { memories: Memory[] }) {
               </div>
               <div className="flex flex-row gap-5 md:gap-6">
                 <div className="w-[100px] h-[120px] md:w-[120px] md:h-[150px] shrink-0 bg-[#0A192F]/5 rounded-[10px] flex items-center justify-center border border-[#0A192F]/20 overflow-hidden relative">
-                   {/* Placeholder for the portrait photo */}
-                   <img 
-                      src={`https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=400&auto=format&fit=crop&seed=${index}`}
-                      alt={memory.title}
-                      className="w-full h-full object-cover saturate-110"
-                   />
+                   {memory.photoUrl ? (
+                     // eslint-disable-next-line @next/next/no-img-element
+                     <img
+                        src={memory.photoUrl}
+                        alt={memory.title}
+                        className="w-full h-full object-cover saturate-110"
+                     />
+                   ) : (
+                     <span className="font-manrope text-[9px] text-[#0A192F]/50 text-center px-2">
+                       [FOTO]
+                     </span>
+                   )}
                 </div>
                 <div className="flex-1 flex items-center">
                   <p className="font-manrope text-sm md:text-base text-[#0A192F] opacity-90 leading-relaxed">

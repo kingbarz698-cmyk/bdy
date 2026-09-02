@@ -1,7 +1,11 @@
+import { FloatingAccents } from '@/components/decoration/FloatingAccents';
+
 export function QREntrySection() {
   return (
-    <section className="h-[100dvh] w-full flex flex-col items-center justify-center bg-cream relative snap-start">
-      <div className="flex flex-col items-center gap-10 md:gap-12 w-full max-w-sm px-6">
+    <section className="h-[100dvh] w-full flex flex-col items-center justify-center bg-cream relative snap-start overflow-hidden">
+      <FloatingAccents tone="onLight" layout={3} />
+
+      <div className="relative z-10 flex flex-col items-center gap-10 md:gap-12 w-full max-w-sm px-6">
         <h1 className="font-manrope text-xs md:text-sm tracking-[0.2em] text-navy uppercase text-center leading-relaxed">
           A LITTLE SOMETHING FOR BEBE
         </h1>
@@ -17,7 +21,7 @@ export function QREntrySection() {
           <span className="w-2 h-px bg-navy"></span>
         </p>
       </div>
-      <div className="absolute bottom-12 type-meta text-navy tracking-widest">
+      <div className="absolute bottom-12 z-10 type-meta text-navy tracking-widest">
         01.01
       </div>
     </section>

@@ -2,6 +2,7 @@ import { TextReveal } from '@/components/interaction/TextReveal';
 import { Parallax } from '@/components/interaction/Parallax';
 import { ImageReveal } from '@/components/interaction/ImageReveal';
 import { Settings } from '@/lib/content';
+import { FloatingAccents } from '@/components/decoration/FloatingAccents';
 
 export function HeroSection({ settings }: { settings: Settings }) {
   return (
@@ -11,6 +12,8 @@ export function HeroSection({ settings }: { settings: Settings }) {
         background: 'linear-gradient(180deg, #00C4B4 0%, #00A896 100%)',
       }}
     >
+      <FloatingAccents tone="onDark" layout={4} />
+
       {/* Pattern Overlay / Accessories */}
       <div className="absolute inset-0 pointer-events-none opacity-80 z-0 flex items-center justify-between px-2 md:px-8">
          {/* Left Pattern Accents */}
@@ -42,21 +45,28 @@ export function HeroSection({ settings }: { settings: Settings }) {
 
         {/* Hero Headline */}
         <TextReveal delay={200}>
-          <h1 className="font-instrument text-[3.5rem] md:text-7xl lg:text-[5.5rem] leading-[0.95] tracking-tight text-[#FFD166] max-w-[8ch] mb-10 drop-shadow-sm">
-            20 looks<br />good on you.
+          <h1 className="font-instrument text-[3.5rem] md:text-7xl lg:text-[5.5rem] leading-[0.95] tracking-tight text-[#FFD166] max-w-[8ch] mb-10 drop-shadow-sm whitespace-pre-line">
+            {settings.heroLine}
           </h1>
         </TextReveal>
 
         {/* Hero Photography Frame */}
         <ImageReveal delay={400} className="w-full relative aspect-[4/5] md:aspect-[3/4] rounded-[16px] overflow-hidden shadow-2xl border-[3px] border-white/10 z-20 mx-auto max-w-xl">
           <Parallax speed={0.2} className="w-full h-full absolute inset-0 bg-[#0A192F]/5">
-            {/* Using a placeholder image directly to represent the portrait. 
-                Applying slight saturation/contrast boost via Tailwind classes. */}
-            <img 
-              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000&auto=format&fit=crop" 
-              alt="Portrait of Bebe"
-              className="w-full h-full object-cover saturate-110 contrast-105"
-            />
+            {settings.heroPhotoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={settings.heroPhotoUrl}
+                alt={`Portrait of ${settings.recipientName}`}
+                className="w-full h-full object-cover saturate-110 contrast-105"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center bg-[#0A192F]/5">
+                <span className="font-manrope text-[11px] text-[#0A192F]/60 text-center px-6">
+                  [FOTO — belum diunggah, upload lewat halaman admin]
+                </span>
+              </div>
+            )}
           </Parallax>
         </ImageReveal>
 

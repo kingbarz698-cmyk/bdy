@@ -22,29 +22,40 @@ export function Parallax({
   useEffect(() => {
     if (prefersReducedMotion) return;
 
-    let rafId: number;
-    const handleScroll = () => {
-      if (!ref.current) return;
-      const rect = ref.current.getBoundingClientRect();
-      const viewportCenter = window.innerHeight / 2;
-      const elementCenter = rect.top + rect.height / 2;
-      const distanceFromCenter = elementCenter - viewportCenter;
-      
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const el = ref.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
       // Only calculate if element is near viewport
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
+      if (rect.top < window.innerHeight + 100 && rect.bottom > -100) {
+        const viewportCenter = window.innerHeight / 2;
+        const elementCenter = rect.top + rect.height / 2;
+        const distanceFromCenter = elementCenter - viewportCenter;
         let calculatedOffset = distanceFromCenter * speed * 0.1;
-        
-        // Clamp to maxOffset
         if (calculatedOffset > maxOffset) calculatedOffset = maxOffset;
         if (calculatedOffset < -maxOffset) calculatedOffset = -maxOffset;
-        
         setOffset(calculatedOffset);
       }
-      rafId = requestAnimationFrame(handleScroll);
     };
 
-    rafId = requestAnimationFrame(handleScroll);
-    return () => cancelAnimationFrame(rafId);
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, [prefersReducedMotion, speed, maxOffset]);
 
   return (
